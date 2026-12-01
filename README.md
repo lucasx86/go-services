@@ -1,52 +1,45 @@
-# GO Services! 📍🛠️
+# GO Services! — Flutter / Dart
 
-**Aplicativo mobile em planejamento** para conectar clientes a profissionais próximos, como eletricistas, mecânicos, encanadores e profissionais de limpeza e manutenção.
+Protótipo navegável inspirado nas cinco telas fornecidas e no DRS versão 1.0.
 
-**Tecnologia do aplicativo:** Dart + Flutter. **Back-end e banco de dados:** tecnologias ainda a decidir pela equipe.
+## Requisitos
+- Flutter SDK e Dart instalados
+- Android Studio ou VS Code com extensão Flutter
 
-> O repositório organiza o trabalho. As funcionalidades ainda não estão implementadas.
+## Executar
+Na pasta do projeto, execute:
 
-## O que cada parte do projeto faz?
+```bash
+flutter create . --platforms=android,ios,web
+flutter pub get
+flutter run
+```
 
-| Área | Responsabilidade |
-| --- | --- |
-| **UI/UX (Design)** | Desenha as telas no Figma e planeja como o usuário navega pelo aplicativo. |
-| **Front-end (Dart/Flutter)** | Transforma o design em telas, botões, formulários e navegação no celular. |
-| **Back-end (API)** | Processa pedidos, aplica regras, valida informações e comunica o app com os dados. |
-| **Banco de Dados** | Organiza e armazena usuários, profissionais, serviços, pedidos e avaliações. |
-| **Autenticação** | Faz cadastro, login e controla o acesso de clientes e prestadores. |
-| **Busca e GPS** | Permite procurar profissionais por categoria e proximidade com consentimento do usuário. |
-| **Solicitações** | Gerencia envio, aceite, recusa, andamento e conclusão de serviços. |
-| **Avaliações** | Permite avaliar profissionais depois de serviços concluídos. |
-| **Testes (QA)** | Verifica erros, segurança, acessibilidade e funcionamento do app. |
-| **Documentação/Gestão** | Define o escopo, organiza as tarefas e registra decisões da equipe. |
+O comando `flutter create .` gera os arquivos nativos ausentes sem substituir o código em `lib/main.dart`.
 
-## Nossas 10 tarefas principais
+## O que funciona neste protótipo
+- Navegação por login, cadastro demonstrativo, início, perfil profissional, solicitação, pedidos, favoritos e painel do prestador.
+- Busca sem distinção de acentos e filtro de profissionais fictícios.
+- Consulta de endereço por CEP (ViaCEP), localização atual autorizada e atualização por GPS enquanto ativada.
+- Seleção e edição manual do endereço do atendimento.
+- Formulário de solicitação com validação básica, aba de agendamento e calendário limitado de amanhã a 365 dias à frente.
+- Aceitação e conclusão de solicitações em memória.
+- Visual alinhado às referências de cores azul/verde.
 
-| Área | Issue |
-| --- | --- |
-| Documentação e planejamento | [#1 — Definir o projeto](https://github.com/lucasx86/go-services/issues/1) |
-| UI/UX | [#4 — Criar o design](https://github.com/lucasx86/go-services/issues/4) |
-| Front-end | [#5 — Programar as telas Flutter](https://github.com/lucasx86/go-services/issues/5) |
-| Banco de Dados | [#7 — Modelar e criar o banco](https://github.com/lucasx86/go-services/issues/7) |
-| Back-end | [#8 — Construir a API](https://github.com/lucasx86/go-services/issues/8) |
-| Autenticação | [#9 — Cadastro e login](https://github.com/lucasx86/go-services/issues/9) |
-| Busca e GPS | [#13 — Encontrar profissionais](https://github.com/lucasx86/go-services/issues/13) |
-| Serviços | [#18 — Enviar e responder pedidos](https://github.com/lucasx86/go-services/issues/18) |
-| Avaliações | [#23 — Notas e comentários](https://github.com/lucasx86/go-services/issues/23) |
-| Testes | [#26 — Testar o aplicativo](https://github.com/lucasx86/go-services/issues/26) |
+## Limitações importantes
+Este é um **MVP visual e local**. Login não autentica de verdade; dados são fictícios e se perdem ao reiniciar; as distâncias dos profissionais são ilustrativas (não são calculadas pelo GPS). Ainda não existem banco de dados, comunicação entre dispositivos, avaliações reais, notificações ou proteção de dados de produção.
 
-**[Ver todas as issues abertas](https://github.com/lucasx86/go-services/issues?q=is%3Aissue%20is%3Aopen)** · [Ver a ordem de desenvolvimento](docs/ROADMAP.md)
+## Próxima etapa sugerida
+Integrar Firebase ou Supabase para autenticação e banco, geolocator para localização autorizada, regras de acesso cliente/prestador, sistema real de pedidos e avaliações vinculadas a atendimentos concluídos.
 
-## Funcionalidades do primeiro MVP
+## Localização e CEP
 
-Cadastro e login; perfis de cliente e profissional; categorias e busca; localização com consentimento (com opção manual); solicitações e respostas; histórico dos pedidos; e avaliações após conclusão.
+Execute `flutter pub get` após extrair o projeto, pois foram adicionados `http`, `geolocator` e `geocoding`.
 
-**Ficam para depois:** pagamentos integrados, monetização, rastreamento em tempo real, seguros, verificação avançada e notificações push.
-
-## Protótipos
-
-- [Figma — primeiras três telas](https://www.figma.com/design/b20xDVSPDRzxNLaTPDW0eE)
-- [Figma — arquivo adicional para telas 4 e 5](https://www.figma.com/design/g7UVaS4yl5epnVJ03SH7xL) *(layouts ainda precisam ser importados)*
-
-**Base:** Documento de Requisitos de Software (DRS) v1.0, de 29/10/2026.
+- O CEP consulta o serviço público ViaCEP e preenche rua/bairro/cidade quando disponíveis. Número e complemento devem ser informados manualmente.
+- O botão **Minha localização** solicita permissão e lê a posição atual uma vez.
+- O botão **Atualizar em tempo real** acompanha mudanças de posição enquanto estiver ativado e a tela estiver aberta; **Parar atualização** interrompe a leitura.
+- No navegador, a geolocalização depende de permissão do usuário e de contexto seguro (`localhost` ou HTTPS).
+- Para executar em Android/iOS, gere as plataformas se necessário e configure as permissões de localização conforme as instruções do pacote `geolocator`.
+- A posição não é enviada a um servidor do GO Services; o endereço escolhido fica somente em memória durante a sessão.
+- O CEP e o GPS dependem de conexão/serviços do dispositivo e podem não estar disponíveis. É possível digitar o endereço manualmente.
